@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing — AI Viral Studio</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <style>
+    /* Page-scoped styling (doesn't break the rest of the site) */
+    .pricing-page {
+      * { box-sizing: border-box; }
+    }
+
+    .pricing-page {
+      min-height: 100vh;
+      background: #000;
+      overflow-x: hidden;
+      color: #fff;
+      position: relative;
+      padding-top: 120px; /* space under fixed header */
+      padding-bottom: 60px;
+    }
+
+    /* Background Glow */
+    .pricing-page::before{
+      content:"";
+      position:absolute;
+      width:700px;
+      height:700px;
+      background:radial-gradient(circle,#00bfff,#001eff,transparent 70%);
+      top:50%;
+      left:50%;
+      transform:translate(-50%,-40%);
+      filter:blur(80px);
+      opacity:.9;
+      z-index:0;
+      pointer-events:none;
+    }
+
+    .pricing-page::after{
+      content:"";
+      position:absolute;
+      width:500px;
+      height:500px;
+      background:radial-gradient(circle,#ffffff55,#00d4ff33,transparent 70%);
+      bottom:-150px;
+      left:25%;
+      filter:blur(50px);
+      z-index:0;
+      pointer-events:none;
+    }
+
+    /* Navbar (local fallback for safety; main nav uses site-header) */
+    .pricing-page nav {
+      width: fit-content;
+      margin: 20px auto;
+      padding: 8px;
+      border-radius: 50px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.15);
+      backdrop-filter: blur(15px);
+      z-index: 2;
+      position: relative;
+    }
+
+    .pricing-page nav ul{
+      display:flex;
+      align-items:center;
+      gap:25px;
+      list-style:none;
+      padding:0;
+      margin:0;
+    }
+
+    .pricing-page nav a{
+      color:#ccc;
+      text-decoration:none;
+      font-size:14px;
+    }
+
+    .pricing-page .download{
+      background:#fff;
+      color:#000;
+      padding:10px 20px;
+      border-radius:30px;
+      font-weight:600;
+    }
+
+    /* Heading */
+    .pricing-hero{
+      text-align:center;
+      margin-top:40px;
+      position:relative;
+      z-index:2;
+    }
+
+    .pricing-hero h2{
+      font-size:55px;
+      color:#8fd9ff;
+      margin-bottom:4px;
+    }
+
+    .pricing-hero h1{
+      font-size:130px;
+      line-height:1;
+      font-weight:900;
+      background:linear-gradient(
+      to bottom,
+      #2d7fff,
+      #0f52ff,
+      #001b55);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    /* Cards */
+    .pricing-grid{
+      width:90%;
+      max-width:1200px;
+      margin:20px auto;
+      display:flex;
+      justify-content:center;
+      gap:30px;
+      flex-wrap:wrap;
+      position:relative;
+      z-index:2;
+    }
+
+    .pricing-card{
+      width:320px;
+      padding:30px;
+      border-radius:30px;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.2);
+      backdrop-filter:blur(20px);
+      transition:.4s;
+      position:relative;
+    }
+
+    .pricing-card:hover{ transform:translateY(-10px); }
+
+    .pricing-card.pro{
+      box-shadow:
+      0 0 20px #7be9ff,
+      0 0 40px #00bfff;
+    }
+
+    .pricing-card h3{
+      color:#ddd;
+      font-size:30px;
+      margin-bottom:6px;
+    }
+
+    .pricing-card .price{
+      font-size:55px;
+      font-weight:700;
+      margin:10px 0 20px;
+    }
+
+    .pricing-card .price span{ font-size:24px; }
+
+    .pricing-card p{
+      color:#aaa;
+      margin-bottom:25px;
+      line-height:1.5;
+    }
+
+    .pricing-features{
+      list-style:none;
+      padding:0;
+      margin:0;
+    }
+
+    .pricing-features li{
+      margin-bottom:15px;
+      color:#ddd;
+      padding-left:0;
+    }
+
+    .pricing-features li::before{
+      content:"✔";
+      color:#fff;
+      margin-right:10px;
+    }
+
+.pricing-btn{
+      width:100%;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      margin-top:25px;
+      height:44px;
+      padding:0 18px;
+      border:none;
+      border-radius:12px;
+      background:#0b0b0f;
+      color:#ffffff;
+      font-weight:700;
+      cursor:pointer;
+      text-decoration:none;
+      transition: .2s ease;
+      border:1px solid rgba(255,255,255,.15);
+    }
+
+    .pricing-btn:hover{
+      background:#ffffff;
+      color:#000000;
+      border-color: rgba(0,0,0,.15);
+    }
+
+
+
+
+    @media(max-width:900px){
+      .pricing-hero h1{ font-size:80px; }
+      .pricing-hero h2{ font-size:40px; }
+      .pricing-card{ width:100%; max-width:350px; }
+    }
+  </style>
+</head>
+
+<body class="pricing-page">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">AI Viral Studio</a>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="gallery.html">Showcase</a>
+        <a href="index.html#prompt-library">Prompt Library</a>
+        <a href="index.html#blog">Blog</a>
+        <a href="pricing.html" class="cta">Pricing</a>
+        <a href="premium.html" class="cta">Premium</a>
+        <a href="login.html" class="cta">Login</a>
+      </nav>
+      <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="pricing-hero">
+      <h2>Package</h2>
+      <p>Choose the perfect plan for your needs.</p>
+    </div>
+
+    <section class="pricing-grid" aria-label="Pricing plans">
+      <div class="pricing-card">
+        <h3>Free</h3>
+        <div class="price">Free</div>
+
+        <p>For creators taking their first steps with Forma.</p>
+
+        <ul class="pricing-features">
+          <li>Up to 3 projects</li>
+          <li>1080p export</li>
+          <li>Basic editing tools</li>
+          <li>Free templates</li>
+          <li>Web & mobile access</li>
+        </ul>
+
+        <a class="pricing-btn" href="login.html">Choose Plan</a>
+      </div>
+
+      <div class="pricing-card">
+        <h3>Standard</h3>
+        <div class="price">$9.99<span>/m</span></div>
+
+        <p>For freelancers and small teams.</p>
+
+        <ul class="pricing-features">
+          <li>Up to 50 projects</li>
+          <li>4K export</li>
+          <li>Advanced editing</li>
+          <li>5 team members</li>
+          <li>Premium templates</li>
+        </ul>
+
+        <a class="pricing-btn" href="login.html">Choose Plan</a>
+      </div>
+
+      <div class="pricing-card pro">
+        <h3>Pro</h3>
+        <div class="price">$19.99<span>/m</span></div>
+
+        <p>For studios, agencies and professionals.</p>
+
+        <ul class="pricing-features">
+          <li>Unlimited projects</li>
+          <li>8K export</li>
+          <li>AI content tools</li>
+          <li>Unlimited members</li>
+          <li>Custom branding</li>
+        </ul>
+
+        <a class="pricing-btn" href="login.html">Choose Plan</a>
+      </div>
+    </section>
+
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-grid" style="grid-template-columns:repeat(5,1fr);">
+        <div class="footer-brand" style="grid-column: span 2;">
+          <div class="footer-logo">AI Viral Studio</div>
+          <p class="muted">Learn, build & grow viral AI videos with free tools.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="index.html">Home</a>
+          <a href="pricing.html">Pricing</a>
+          <a href="premium.html">Premium</a>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <a href="index.html#faq">FAQ</a>
+          <a href="index.html#prompt-library">Tutorials</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="#" onclick="return false;">Privacy Policy</a>
+          <a href="#" onclick="return false;">Terms</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <a href="mailto:graphexpo7@gmail.com">graphexpo7@gmail.com</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-social">
+          <a class="btn small ghost" href="https://www.youtube.com/@AIViralStudio-y1c" target="_blank" rel="noopener">YouTube</a>
+        </div>
+        <a class="footer-top" href="#hero">↑ Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
+
